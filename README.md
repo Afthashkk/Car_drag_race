@@ -38,3 +38,7 @@ Open `index.html` in a modern browser. You can also serve the folder with any st
 ## License
 
 No license has been added yet.
+
+## Online multiplayer
+
+Five racers per room: connected people take seats first and AI bots fill every remaining seat. To enable online rooms, configure Supabase using [MULTIPLAYER_SETUP.md](MULTIPLAYER_SETUP.md) and your project's anon/publishable key in [supabase-config.js](supabase-config.js).
