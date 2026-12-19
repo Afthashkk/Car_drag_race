@@ -211,7 +211,7 @@ function beep(freq=500,duration=.055){
 function finish(){
  if(finished)return;updateBots(Date.now());finished=true;window.dispatchEvent(new CustomEvent('velocity:finish',{detail:getStats()}));clearInterval(timer);$('status').textContent='FINISHED';input.disabled=true;const s=getStats();const seconds=elapsed();
  bestWpm=Math.max(bestWpm,s.wpm);localStorage.setItem('velocityBest',bestWpm);
- const place=window.VelocityMultiplayer?.active?.()?window.VelocityMultiplayer.rankForPlayer(s.progress):1+bots.filter(b=>b.progress>=100).length;playerPlace=place;
+ const place=window.VelocityMultiplayer?.active?.()?window.VelocityMultiplayer.rankForPlayer(s.progress,bots.filter(b=>b.progress>s.progress).length):1+bots.filter(b=>b.progress>=100).length;playerPlace=place;
  $('resultTitle').textContent=place===1?'🏆 You won the race!':place<=3?'🥈 Podium finish!':'🏁 Race complete!';
  $('resultMessage').textContent='You finished '+place+(place===1?'st':place===2?'nd':place===3?'rd':'th')+' out of 6 racers. Personal best: '+bestWpm+' WPM.';
  $('finalWpm').textContent=s.wpm;$('finalAccuracy').textContent=s.accuracy+'%';$('finalTime').textContent=formatTime(seconds);
