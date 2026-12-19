@@ -28,7 +28,7 @@ function addFinish(key,entry){
  renderLeaderboard();
 }
 function standings(){
- const players=state.racers.length?state.racers:presencePlayers().map(p=>({key:p.id,id:p.id,name:p.name,type:'human'}));
+ const players=(state.racers.length?state.racers:presencePlayers().map(p=>({key:p.id,id:p.id,name:p.name,type:'human'}))).filter(r=>r.type!=='bot');
  const rows=players.map(r=>{
   const p=state.progress[r.id]||presencePlayers().find(x=>x.id===r.id)||{};
   return {...r,progress:Math.max(0,Math.min(100,Number(p.progress)||0)),wpm:Number(p.wpm)||0,accuracy:Number(p.accuracy)||0};
@@ -124,7 +124,7 @@ function beginRace(payload){
  if($('mpLive'))$('mpLive').classList.add('open');
  if(window.VelocityGame){window.VelocityGame.setPassage(payload.passage);window.VelocityGame.setRaceNumber(payload.raceNo||1);}
  render();setStatus('Race starting in 3 seconds · '+state.racers.length+' racers.');
- setTimeout(()=>window.VelocityGame?.startNow(),3000);
+ setTimeout(()=>window.VelocityGame?.startNow(),Math.max(0,(Number(payload.startAt)||Date.now()+3000)-Date.now()));
 }
 function addStyles(){
  if($('mpRaceStyles'))return;
@@ -195,7 +195,7 @@ $('mpLeave')?.addEventListener('click',leave);
 $('mpStart')?.addEventListener('click',async()=>{
  if(!state.channel||!state.isHost||state.started)return;
  const humans=presencePlayers().length;if(!humans)return;
- const payload={passage:currentPassage(),raceNo:Date.now(),raceId:String(Date.now())};
+ const now=Date.now();const payload={passage:currentPassage(),raceNo:now,raceId:String(now),startAt:now+3500};
  beginRace(payload);await broadcast('race_start',payload);
 });
 window.addEventListener('velocity:progress',e=>{
