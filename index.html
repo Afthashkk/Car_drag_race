@@ -145,7 +145,7 @@ const botSpeeds={easy:[18,22,26,30,34],medium:[25,30,35,40,45],hard:[35,40,45,50
 let bots=[],lastBotTick=0,playerPlace=6;
 function resetBots(){
  const speeds=botSpeeds[mode];
- bots=speeds.slice(0,Math.max(0,window.VelocityMultiplayer?.botCount?.() ?? 4)).map((base,i)=>({name:botNames[i]},wpm:base,progress:0,chars:0,finished:false,variation:Math.random()*6.28}));
+ bots=speeds.slice(0,Math.max(0,window.VelocityMultiplayer?.botCount?.() ?? 4)).map((base,i)=>({name:botNames[i],wpm:base,progress:0,chars:0,finished:false,variation:Math.random()*6.28}));
  bots.forEach((b,i)=>{const el=$('bot'+i);el.style.left='7%';el.classList.remove('finished');el.querySelector('.bot-label').textContent='🤖 '+b.name+' · '+b.wpm+' WPM';});
  lastBotTick=0;playerPlace=6;
 }
