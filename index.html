@@ -45,6 +45,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:18px;ma
 .mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mp-field{width:100%;min-width:0;background:#091321;border:1px solid #334a64;border-radius:10px;padding:11px 12px;color:var(--text)}
 .mp-status{margin-top:12px;color:var(--cyan);font-size:12px}.mp-roster{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mp-player{padding:7px 10px;border-radius:9px;background:#1a2b40;border:1px solid #34516b;font-size:11px}.mp-player.bot{border-style:dashed;color:#c5d5e6}
 .mp-start{margin-top:12px}.mp-live{display:none;margin:0 0 14px;padding:12px;border:1px solid #29445d;border-radius:13px;background:#0d1929}.mp-live.open{display:block}.mp-live-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:5px 0;border-bottom:1px solid #ffffff12}.mp-live-row:last-child{border:0}
+.mp-remote-car{position:absolute;width:78px;height:42px;transform:translateY(-50%) scale(.84);z-index:3;filter:drop-shadow(0 5px 5px #0008);transition:left .18s linear}
+.mp-remote-car .car-body{height:22px;top:11px;background:linear-gradient(180deg,#9ce7ff,#3187ca 55%,#19436f);border-color:#b9edff}
+.mp-remote-car .car-body:before{height:13px;top:-9px;background:#a9e5f5;border-color:#b9edff}
+.mp-remote-car .wheel{width:14px;height:14px;border-width:3px}
+.mp-remote-label{position:absolute;left:0;top:-17px;color:#e7f5ff;background:#081522dd;border:1px solid #54c7ed;border-radius:5px;padding:1px 5px;font-size:8px;font-weight:800;white-space:nowrap}
 @media(max-width:600px){.mp-grid{grid-template-columns:1fr}.multiplayer-bar{align-items:flex-start}}
 </style>
 </head>
