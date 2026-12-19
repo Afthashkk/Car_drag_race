@@ -38,6 +38,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:18px;ma
 .toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#162840;border:1px solid #49627c;color:#e5f6ff;padding:10px 16px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:700px){.app{width:calc(100% - 24px);padding-top:17px}.hero{display:block}.mode-select{margin-top:16px;width:max-content;max-width:100%}.mode-select button{padding:8px 10px}.race-top{grid-template-columns:repeat(2,1fr)}.stat{padding:11px 15px}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.stat-value{font-size:21px}.track{height:270px}.finish{right:12%}.finish-label{right:calc(12% - 17px)}.game-area{padding:17px 14px}.quote{font-size:15px;padding:13px;min-height:64px}.input-row{flex-direction:column}.primary{padding:13px}.controls{align-items:flex-start;flex-direction:column}.controls-right{width:100%}.controls-right button{flex:1}.footer{font-size:9px}.header-right .pill{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.multiplayer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:13px 16px;border:1px solid #29445d;border-radius:15px;background:linear-gradient(100deg,#102239,#14263b)}
+.mp-copy strong{display:block;font-size:13px}.mp-copy span{display:block;color:var(--muted);font-size:11px}
+.mp-actions{display:flex;gap:8px;flex-wrap:wrap}.mp-panel{display:none;margin:0 0 16px;padding:16px;border:1px solid #34516b;border-radius:16px;background:#0d1929}.mp-panel.open{display:block}
+.mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mp-field{width:100%;min-width:0;background:#091321;border:1px solid #334a64;border-radius:10px;padding:11px 12px;color:var(--text)}
+.mp-status{margin-top:12px;color:var(--cyan);font-size:12px}.mp-roster{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mp-player{padding:7px 10px;border-radius:9px;background:#1a2b40;border:1px solid #34516b;font-size:11px}.mp-player.bot{border-style:dashed;color:#c5d5e6}
+.mp-start{margin-top:12px}.mp-live{display:none;margin:0 0 14px;padding:12px;border:1px solid #29445d;border-radius:13px;background:#0d1929}.mp-live.open{display:block}.mp-live-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:5px 0;border-bottom:1px solid #ffffff12}.mp-live-row:last-child{border:0}
+@media(max-width:600px){.mp-grid{grid-template-columns:1fr}.multiplayer-bar{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -52,6 +60,23 @@ header{display:flex;align-items:center;justify-content:space-between;gap:18px;ma
     <button data-mode="easy">Rookie</button><button data-mode="medium" class="active">Pro</button><button data-mode="hard">Expert</button>
   </div>
 </section>
+
+<section class="multiplayer-bar">
+ <div class="mp-copy"><strong>🌐 Multiplayer Arena · 5 racers per room</strong><span>Race with friends — empty seats are filled by AI bots.</span></div>
+ <div class="mp-actions"><button class="secondary" id="mpToggle">Multiplayer lobby ↗</button></div>
+</section>
+<section class="mp-panel" id="mpPanel">
+ <div class="prompt-head"><strong>Create a room or join your friend's room</strong><span class="prompt-hint">Maximum 5 racers</span></div>
+ <div class="mp-grid">
+  <input class="mp-field" id="mpName" maxlength="18" placeholder="Your racer name" aria-label="Your racer name">
+  <input class="mp-field" id="mpCode" maxlength="6" placeholder="Room code (e.g. A7K9Q2)" aria-label="Room code">
+ </div>
+ <div class="mp-actions" style="margin-top:10px"><button class="primary" id="mpCreate">Create room</button><button class="secondary" id="mpJoin">Join room</button><button class="secondary" id="mpLeave">Leave room</button></div>
+ <div class="mp-status" id="mpStatus">Connect Supabase to enable online races. Offline AI practice remains available.</div>
+ <div class="mp-roster" id="mpRoster"></div>
+ <button class="primary mp-start" id="mpStart" disabled>START 5-RACER MATCH</button>
+</section>
+<section class="mp-live" id="mpLive"><strong>LIVE MULTIPLAYER RACE</strong><div id="mpLiveRoster"></div></section>
 <main class="race-card">
   <div class="race-top">
     <div class="stat"><div class="stat-label">Typing speed</div><div class="stat-value" id="wpm">0 <span>WPM</span></div></div>
@@ -86,6 +111,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:18px;ma
   <div class="result-card"><div class="result-icon" id="resultIcon">🏁</div><div class="eyebrow">Race complete</div><h2 id="resultTitle">Finish line crossed!</h2><p id="resultMessage">Great driving. Keep building your speed.</p><div class="result-grid"><div class="result-stat"><strong id="finalWpm">0</strong><small>WPM</small></div><div class="result-stat"><strong id="finalAccuracy">100%</strong><small>Accuracy</small></div><div class="result-stat"><strong id="finalTime">0:00</strong><small>Time</small></div></div><div class="result-actions"><button class="secondary" id="closeResult">View track</button><button class="primary" id="raceAgain">RACE AGAIN ↗</button></div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="multiplayer.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -117,7 +145,7 @@ const botSpeeds={easy:[18,22,26,30,34],medium:[25,30,35,40,45],hard:[35,40,45,50
 let bots=[],lastBotTick=0,playerPlace=6;
 function resetBots(){
  const speeds=botSpeeds[mode];
- bots=speeds.map((base,i)=>({name:botNames[i],wpm:base,progress:0,chars:0,finished:false,variation:Math.random()*6.28}));
+ bots=speeds.slice(0,Math.max(0,window.VelocityMultiplayer?.botCount?.() ?? 4)).map((base,i)=>({name:botNames[i]},wpm:base,progress:0,chars:0,finished:false,variation:Math.random()*6.28}));
  bots.forEach((b,i)=>{const el=$('bot'+i);el.style.left='7%';el.classList.remove('finished');el.querySelector('.bot-label').textContent='🤖 '+b.name+' · '+b.wpm+' WPM';});
  lastBotTick=0;playerPlace=6;
 }
@@ -170,18 +198,18 @@ function updateStats(){
  $('progress').style.width=s.progress+'%';
  const left=7+(s.progress/100)*70;$('playerCar').style.left=left+'%';
  $('playerCar').classList.toggle('moving',started&&!finished);
- $('opponent').style.left=(7+Math.min(48,elapsed()*.5))+'%';
+ window.dispatchEvent(new CustomEvent('velocity:progress',{detail:{progress:s.progress,wpm:s.wpm,accuracy:s.accuracy}}));
 }
 function start(){
  if(finished)return;
- if(!started){started=true;startAt=Date.now();lastBotTick=0;$('status').textContent='RACING';$('promptHint').textContent='Keep going — every correct character counts';$('helper').textContent='Stay accurate. Your WPM updates live as you type.';timer=setInterval(updateStats,200);input.focus();}
+ if(!started){started=true;startAt=Date.now();lastBotTick=0;window.dispatchEvent(new CustomEvent('velocity:start',{detail:{passage:target}}));$('status').textContent='RACING';$('promptHint').textContent='Keep going — every correct character counts';$('helper').textContent='Stay accurate. Your WPM updates live as you type.';timer=setInterval(updateStats,200);input.focus();}
 }
 function beep(freq=500,duration=.055){
  if(!soundOn)return;
  try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.035,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.start();o.stop(audioCtx.currentTime+duration);}catch(e){}
 }
 function finish(){
- if(finished)return;updateBots(Date.now());finished=true;clearInterval(timer);$('status').textContent='FINISHED';input.disabled=true;const s=getStats();const seconds=elapsed();
+ if(finished)return;updateBots(Date.now());finished=true;window.dispatchEvent(new CustomEvent('velocity:finish',{detail:getStats()}));clearInterval(timer);$('status').textContent='FINISHED';input.disabled=true;const s=getStats();const seconds=elapsed();
  bestWpm=Math.max(bestWpm,s.wpm);localStorage.setItem('velocityBest',bestWpm);
  const place=1+bots.filter(b=>b.progress>=100).length;playerPlace=place;
  $('resultTitle').textContent=place===1?'🏆 You won the race!':place<=3?'🥈 Podium finish!':'🏁 Race complete!';
@@ -215,6 +243,12 @@ $('raceAgain').addEventListener('click',()=>{raceCount++;$('raceNo').textContent
 $('resultModal').addEventListener('click',e=>{if(e.target===$('resultModal'))$('resultModal').classList.remove('show');});
 let toastTimer;function showToast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1600);}
 resetBots();pickText();updateStats();
+window.VelocityGame={
+ setPassage(text){target=String(text||'');input.value='';input.disabled=false;renderQuote('');},
+ startNow(){start();},
+ resetRace(){reset(false);},
+ setRaceNumber(n){$('raceNo').textContent='#'+String(n).padStart(3,'0');}
+};
 })();
 </script>
 </body>
