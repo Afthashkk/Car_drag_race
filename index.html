@@ -169,7 +169,7 @@ function updateBots(now){
  const playerProgress=getStats().progress;
  const ahead=bots.filter(b=>b.progress>playerProgress).length;
  playerPlace=ahead+1;
- $('status').textContent='P'+playerPlace+'/6';
+ $('status').textContent='P'+playerPlace+'/5';
 }
 
 const input=$('typingInput');
@@ -214,7 +214,7 @@ function finish(){
  bestWpm=Math.max(bestWpm,s.wpm);localStorage.setItem('velocityBest',bestWpm);
  const place=window.VelocityMultiplayer?.active?.()?window.VelocityMultiplayer.rankForPlayer(s.progress,bots.filter(b=>b.progress>s.progress).length):1+bots.filter(b=>b.progress>=100).length;playerPlace=place;
  $('resultTitle').textContent=place===1?'🏆 You won the race!':place<=3?'🥈 Podium finish!':'🏁 Race complete!';
- $('resultMessage').textContent='You finished '+place+(place===1?'st':place===2?'nd':place===3?'rd':'th')+' out of 6 racers. Personal best: '+bestWpm+' WPM.';
+ $('resultMessage').textContent='You finished '+place+(place===1?'st':place===2?'nd':place===3?'rd':'th')+' out of 5 racers. Personal best: '+bestWpm+' WPM.';
  $('finalWpm').textContent=s.wpm;$('finalAccuracy').textContent=s.accuracy+'%';$('finalTime').textContent=formatTime(seconds);
  $('resultIcon').textContent=place===1?'🏆':place<=3?'🥈':'🏁';$('resultModal').classList.add('show');beep(760,.22);
 }
