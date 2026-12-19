@@ -64,7 +64,9 @@ async function connect(room,isHost){
  ch.on('broadcast',{event:'race_finish'},({payload})=>{if(payload?.id!==id())setStatus((payload?.name||'A racer')+' finished the race!');});
  ch.subscribe(async status=>{
   if(status==='SUBSCRIBED'){
-   if(!isHost&&presencePlayers().length===0){setStatus('Room not found. Check the code or ask the host to create it.');return;}
+   await new Promise(resolve=>setTimeout(resolve,700));
+   if(!isHost&&presencePlayers().length===0){setStatus('Room not found. Check the code or ask the host to create it.');await c.removeChannel(ch);state.channel=null;state.room=null;return;}
+   if(presencePlayers().length>=5){setStatus('This room already has 5 racers. Join another room.');await c.removeChannel(ch);state.channel=null;state.room=null;return;}
    await ch.track({id:id(),name,joinedAt:Date.now()});
    setStatus('Connected · Room '+room+' · Share this code with friends. '+(isHost?'You are the host.':'Waiting for the host to start.'));
    render();
