@@ -24,7 +24,7 @@ function presencePlayers(){
 }
 function humanCount(){return Math.max(1,presencePlayers().length||1);}
 function botCount(){return state.room?Math.max(0,5-humanCount()):4;}
-window.VelocityMultiplayer={botCount,active:()=>!!state.channel};
+window.VelocityMultiplayer={botCount,active:()=>!!state.channel,rankForPlayer(progress){const aheadBots=window.VelocityGame?0:0;const aheadHumans=Object.values(state.progress).filter(p=>p.id!==id()&&(p.progress||0)>=progress).length;return 1+aheadHumans;}};
 function render(){
  const players=presencePlayers();
  const bots=Math.max(0,5-players.length);
