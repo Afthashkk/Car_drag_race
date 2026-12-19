@@ -16,6 +16,21 @@ header{display:flex;align-items:center;justify-content:space-between;gap:18px;ma
 .track{position:relative;height:330px;overflow:hidden;background:linear-gradient(180deg,#111e32 0%,#233c52 43%,#273e49 44%,#1a2932 100%)}.sky-glow{position:absolute;inset:0 0 53% ;background:radial-gradient(ellipse at 50% 100%,#527d91aa,transparent 62%),linear-gradient(180deg,#0a1322,#142a3e)}.stars{position:absolute;inset:0 0 52%;opacity:.8;background-image:radial-gradient(2px 2px at 11% 29%,#d5f4ff 50%,transparent 60%),radial-gradient(1px 1px at 26% 15%,#d5f4ff 50%,transparent 60%),radial-gradient(2px 2px at 72% 21%,#d5f4ff 50%,transparent 60%),radial-gradient(1px 1px at 88% 37%,#d5f4ff 50%,transparent 60%),radial-gradient(1px 1px at 54% 12%,#d5f4ff 50%,transparent 60%)}.hills{position:absolute;bottom:54%;height:68px;width:120%;left:-10%;background:#142b39;clip-path:polygon(0 90%,9% 50%,15% 68%,22% 20%,28% 62%,38% 10%,45% 63%,55% 23%,64% 58%,72% 18%,82% 65%,90% 28%,100% 76%,100% 100%,0 100%);opacity:.9}.fence{position:absolute;bottom:53%;width:100%;height:37px;background:repeating-linear-gradient(90deg,transparent 0 48px,#9eb6b7 49px 53px,transparent 54px 74px);border-top:5px solid #95b3b4;border-bottom:5px solid #95b3b4;opacity:.6}.road{position:absolute;left:0;right:0;bottom:0;height:53%;background:linear-gradient(180deg,#566a6c,#27353b 22%,#18252c 100%);border-top:8px solid #e8e0c4;box-shadow:0 -8px 0 #df7651}.road:before,.road:after{content:"";position:absolute;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,#c8d1ce 0 30px,transparent 30px 63px);opacity:.78}.road:before{top:40%}.road:after{top:78%}.lane{position:absolute;top:0;bottom:0;width:2px;background:#ffffff16;left:50%}.finish{position:absolute;right:17%;top:0;bottom:0;width:27px;background:conic-gradient(#e9f1ef 25%,#18304b 0 50%,#e9f1ef 0 75%,#18304b 0);background-size:26px 26px;box-shadow:0 0 22px #b7f7ff66}.finish-label{position:absolute;right:calc(17% - 17px);top:8px;color:#bfe9f1;background:#102238;border:1px solid #496477;border-radius:5px;padding:3px 7px;font-size:9px;letter-spacing:.12em;transform:translateX(50%)}
 .car-wrap{position:absolute;left:7%;top:62%;width:105px;height:56px;transform:translateY(-50%);transition:left .18s ease-out;z-index:4;filter:drop-shadow(0 8px 7px #06101b99)}.car{width:100%;height:100%;position:relative}.car-body{position:absolute;left:6px;right:5px;top:15px;height:28px;border-radius:12px 21px 9px 9px;background:linear-gradient(180deg,#ffbb7b,#ed5d67 48%,#9c244c);border:1px solid #ffb8a3;box-shadow:inset 0 4px 4px #fff7,0 3px 8px #0008}.car-body:before{content:"";position:absolute;left:25px;top:-12px;width:45px;height:18px;border-radius:14px 17px 0 0;background:linear-gradient(180deg,#8fe5f6,#24465c);border:2px solid #f7a5a0;border-bottom:0;transform:skewX(-17deg)}.car-body:after{content:"";position:absolute;right:4px;top:8px;width:7px;height:7px;border-radius:50%;background:#fff0af;box-shadow:0 0 9px #fff5a3}.wheel{position:absolute;bottom:2px;width:18px;height:18px;border:4px solid #101720;border-radius:50%;background:#8c9aa2;box-shadow:inset 0 0 0 2px #3b4852}.wheel.one{left:19px}.wheel.two{right:18px}.headlight{position:absolute;left:0;top:24px;width:5px;height:7px;border-radius:4px;background:#f7f6bb;box-shadow:0 0 13px #fff6a0}.motion{position:absolute;left:-25px;top:23px;width:23px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan));opacity:0;transition:opacity .2s}.car-wrap.moving .motion{opacity:1}
 .opponent{position:absolute;left:7%;top:30%;width:77px;height:42px;opacity:.78;transform:translateY(-50%) scale(.82);filter:drop-shadow(0 5px 5px #0008)}.opponent .car-body{background:linear-gradient(#82e5e8,#3784bb 55%,#23446f);height:22px;top:11px}.opponent .car-body:before{height:13px;top:-9px;background:#8ec2d8}.opponent .wheel{width:14px;height:14px;border-width:3px}
+/* AI grid */
+.bot-car{position:absolute;left:7%;width:78px;height:42px;transform:translateY(-50%) scale(.84);z-index:3;filter:drop-shadow(0 5px 5px #0008);transition:left .18s linear}
+.bot-car .car-body{height:22px;top:11px;background:linear-gradient(180deg,var(--bot-light),var(--bot-color) 55%,var(--bot-dark));border-color:#ffffff88}
+.bot-car .car-body:before{height:13px;top:-9px;background:var(--bot-glass);border-color:#ffffff88}
+.bot-car .wheel{width:14px;height:14px;border-width:3px}
+.bot-label{position:absolute;left:0;top:-17px;color:#e7f5ff;background:#081522cc;border:1px solid #ffffff30;border-radius:5px;padding:1px 5px;font-size:8px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.bot-car[data-bot="0"]{--bot-light:#ffe08a;--bot-color:#e69a2e;--bot-dark:#8e4a19;--bot-glass:#a9e6f2}
+.bot-car[data-bot="1"]{--bot-light:#b6a4ff;--bot-color:#7658db;--bot-dark:#38277f;--bot-glass:#b3e8ff}
+.bot-car[data-bot="2"]{--bot-light:#ff9bb0;--bot-color:#d83d68;--bot-dark:#792044;--bot-glass:#b7eaff}
+.bot-car[data-bot="3"]{--bot-light:#a4f2bd;--bot-color:#31a875;--bot-dark:#15523d;--bot-glass:#b7eaff}
+.bot-car[data-bot="4"]{--bot-light:#d4e1ed;--bot-color:#647f99;--bot-dark:#263b52;--bot-glass:#b7eaff}
+.bot-car .bot-label{border-color:var(--bot-color)}
+.bot-car.finished{filter:drop-shadow(0 0 8px #c6ff63aa)}
+.track{height:390px}@media(max-width:700px){.track{height:350px}.bot-car{transform:translateY(-50%) scale(.68);left:7%}.bot-label{font-size:7px}.car-wrap{transform:translateY(-50%) scale(.82);transform-origin:left center}}
+
 .track-hud{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;z-index:5}.hud-tag{background:#071322b8;border:1px solid #48617788;border-radius:10px;padding:7px 10px;color:#b8d9e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.hud-tag strong{color:var(--lime);font-size:13px;margin-left:6px}.track-bottom{position:absolute;bottom:13px;left:18px;right:18px;z-index:5;display:flex;align-items:center;justify-content:space-between;color:#b5c7cd;font-size:10px;letter-spacing:.11em;text-transform:uppercase}.progress-track{height:5px;background:#ffffff22;border-radius:99px;overflow:hidden;width:min(210px,38%)}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));border-radius:99px;transition:width .2s}
 .game-area{padding:22px 24px 24px;background:linear-gradient(180deg,#121e31,#101827)}.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:12px}.prompt-head strong{font-size:13px;letter-spacing:.02em}.prompt-hint{font-size:11px;color:var(--muted)}.quote{min-height:70px;border:1px solid #2b3d55;border-radius:13px;background:#0c1524;padding:17px 18px;font:600 18px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.01em;overflow-wrap:anywhere}.quote .typed{color:var(--lime)}.quote .current{background:var(--cyan);color:#06131c;border-radius:3px;box-shadow:0 0 12px #4de4ee55}.quote .wrong{color:var(--red);background:#ff667d22;text-decoration:underline;text-decoration-style:wavy}.quote .pending{color:#71839d}.input-row{display:flex;gap:10px;margin-top:13px}.type-input{flex:1;min-width:0;background:#0b1421;border:1px solid #334a64;border-radius:12px;padding:14px 16px;color:var(--text);outline:none;font:600 15px ui-monospace,SFMono-Regular,Consolas,monospace;transition:border .2s,box-shadow .2s}.type-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #4de4ee17}.type-input:disabled{opacity:.65}.type-input::placeholder{color:#6f8098}.primary{border:0;border-radius:12px;padding:0 21px;background:linear-gradient(135deg,var(--cyan),#78baff);color:#07121e;font-weight:900;letter-spacing:.03em;box-shadow:0 8px 20px #4de4ee22}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.secondary{background:#1b2a40;border:1px solid #334a64;color:#d5e5f5;border-radius:11px;padding:10px 14px;font-weight:750;font-size:12px}.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}.helper{color:var(--muted);font-size:11px}.controls-right{display:flex;gap:8px}
 .footer{display:flex;justify-content:space-between;gap:15px;color:#71829c;font-size:10px;letter-spacing:.08em;margin:15px 4px 0}.footer span:last-child{color:#9aacc2}
@@ -48,8 +63,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:18px;ma
     <div class="sky-glow"></div><div class="stars"></div><div class="hills"></div><div class="fence"></div>
     <div class="road"><div class="lane"></div><div class="finish"></div><div class="finish-label">FINISH</div></div>
     <div class="opponent" id="opponent"><div class="car"><div class="car-body"></div><div class="wheel one"></div><div class="wheel two"></div></div></div>
+    <div class="bot-car" id="bot0" data-bot="0" style="top:28%"><span class="bot-label">⚡ NITRO · 28 WPM</span><div class="car"><div class="car-body"></div><div class="wheel one"></div><div class="wheel two"></div></div></div>
+    <div class="bot-car" id="bot1" data-bot="1" style="top:39%"><span class="bot-label">🤖 PIXEL · 34 WPM</span><div class="car"><div class="car-body"></div><div class="wheel one"></div><div class="wheel two"></div></div></div>
+    <div class="bot-car" id="bot2" data-bot="2" style="top:50%"><span class="bot-label">🏎️ TURBO · 40 WPM</span><div class="car"><div class="car-body"></div><div class="wheel one"></div><div class="wheel two"></div></div></div>
+    <div class="bot-car" id="bot3" data-bot="3" style="top:61%"><span class="bot-label">🔥 BLAZE · 46 WPM</span><div class="car"><div class="car-body"></div><div class="wheel one"></div><div class="wheel two"></div></div></div>
+    <div class="bot-car" id="bot4" data-bot="4" style="top:72%"><span class="bot-label">👑 GHOST · 52 WPM</span><div class="car"><div class="car-body"></div><div class="wheel one"></div><div class="wheel two"></div></div></div>
+
     <div class="car-wrap" id="playerCar"><div class="motion"></div><div class="car"><div class="car-body"></div><div class="headlight"></div><div class="wheel one"></div><div class="wheel two"></div></div></div>
-    <div class="track-hud"><div class="hud-tag">PLAYER 01 <strong id="status">READY</strong></div><div class="hud-tag">RACE <strong id="raceNo">#001</strong></div></div>
+    <div class="track-hud"><!-- live AI opponents are shown in five lanes below --><div class="hud-tag">PLAYER 01 <strong id="status">READY</strong></div><div class="hud-tag">RACE <strong id="raceNo">#001</strong></div></div>
     <div class="track-bottom"><span>START</span><div class="progress-track"><div class="progress-fill" id="progress"></div></div><span>CHECKPOINT / FINISH</span></div>
   </section>
   <section class="game-area">
@@ -91,6 +112,37 @@ const passages={
  ]
 };
 let mode='medium', target='', started=false, finished=false, startAt=0, timer=null, mistakes=0, keystrokes=0, soundOn=false, audioCtx=null, raceCount=1, bestWpm=Number(localStorage.getItem('velocityBest')||0);
+const botNames=['NITRO','PIXEL','TURBO','BLAZE','GHOST'];
+const botSpeeds={easy:[18,22,26,30,34],medium:[25,30,35,40,45],hard:[35,40,45,50,55]};
+let bots=[],lastBotTick=0,playerPlace=6;
+function resetBots(){
+ const speeds=botSpeeds[mode];
+ bots=speeds.map((base,i)=>({name:botNames[i],wpm:base,progress:0,chars:0,finished:false,variation:Math.random()*6.28}));
+ bots.forEach((b,i)=>{const el=$('bot'+i);el.style.left='7%';el.classList.remove('finished');el.querySelector('.bot-label').textContent='🤖 '+b.name+' · '+b.wpm+' WPM';});
+ lastBotTick=0;playerPlace=6;
+}
+function updateBots(now){
+ if(!started||finished)return;
+ if(!lastBotTick)lastBotTick=now;
+ const dt=Math.min(.35,(now-lastBotTick)/1000);lastBotTick=now;
+ const total=target.length;
+ bots.forEach((b,i)=>{
+  if(b.finished)return;
+  // Slight natural variation and occasional micro-pauses make each bot feel less mechanical.
+  const t=(now-startAt)/1000;
+  const rhythm=.91+.07*Math.sin(t*.75+b.variation)+.035*Math.sin(t*2.1+b.variation);
+  const typingErrors=mode==='hard'?.975:.985;
+  b.chars=Math.min(total,b.chars+(b.wpm*5/60)*rhythm*typingErrors*dt);
+  b.progress=Math.min(100,b.chars/total*100);
+  const el=$('bot'+i);el.style.left=(7+b.progress*.73)+'%';
+  if(b.progress>=100){b.finished=true;el.classList.add('finished');}
+ });
+ const playerProgress=getStats().progress;
+ const ahead=bots.filter(b=>b.progress>playerProgress).length;
+ playerPlace=ahead+1;
+ $('status').textContent='P'+playerPlace+'/6';
+}
+
 const input=$('typingInput');
 function pickText(){const list=passages[mode];target=list[Math.floor(Math.random()*list.length)];renderQuote('');}
 function renderQuote(value){
@@ -113,7 +165,7 @@ function getStats(){
  return {correct,accuracy,wpm,progress:Math.min(100,Math.round(correct/target.length*100))};
 }
 function updateStats(){
- const s=getStats();$('wpm').innerHTML=s.wpm+' <span>WPM</span>';$('clock').textContent=formatTime(elapsed());
+ const s=getStats();updateBots(Date.now());$('wpm').innerHTML=s.wpm+' <span>WPM</span>';$('clock').textContent=formatTime(elapsed());
  $('accuracy').innerHTML=s.accuracy+'<span>%</span>';$('distance').innerHTML=s.progress+'<span>%</span>';
  $('progress').style.width=s.progress+'%';
  const left=7+(s.progress/100)*70;$('playerCar').style.left=left+'%';
@@ -122,22 +174,23 @@ function updateStats(){
 }
 function start(){
  if(finished)return;
- if(!started){started=true;startAt=Date.now();$('status').textContent='RACING';$('promptHint').textContent='Keep going — every correct character counts';$('helper').textContent='Stay accurate. Your WPM updates live as you type.';timer=setInterval(updateStats,200);input.focus();}
+ if(!started){started=true;startAt=Date.now();lastBotTick=0;$('status').textContent='RACING';$('promptHint').textContent='Keep going — every correct character counts';$('helper').textContent='Stay accurate. Your WPM updates live as you type.';timer=setInterval(updateStats,200);input.focus();}
 }
 function beep(freq=500,duration=.055){
  if(!soundOn)return;
  try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.035,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.start();o.stop(audioCtx.currentTime+duration);}catch(e){}
 }
 function finish(){
- if(finished)return;finished=true;clearInterval(timer);$('status').textContent='FINISHED';input.disabled=true;const s=getStats();const seconds=elapsed();
+ if(finished)return;updateBots(Date.now());finished=true;clearInterval(timer);$('status').textContent='FINISHED';input.disabled=true;const s=getStats();const seconds=elapsed();
  bestWpm=Math.max(bestWpm,s.wpm);localStorage.setItem('velocityBest',bestWpm);
- $('resultTitle').textContent=s.accuracy>=96?'Perfect run!':s.accuracy>=85?'Finish line crossed!':'Race complete!';
- $('resultMessage').textContent='Personal best: '+bestWpm+' WPM. '+(s.accuracy>=96?'Clean driving — excellent precision.':'One more race can make you even sharper.');
+ const place=1+bots.filter(b=>b.progress>=100).length;playerPlace=place;
+ $('resultTitle').textContent=place===1?'🏆 You won the race!':place<=3?'🥈 Podium finish!':'🏁 Race complete!';
+ $('resultMessage').textContent='You finished '+place+(place===1?'st':place===2?'nd':place===3?'rd':'th')+' out of 6 racers. Personal best: '+bestWpm+' WPM.';
  $('finalWpm').textContent=s.wpm;$('finalAccuracy').textContent=s.accuracy+'%';$('finalTime').textContent=formatTime(seconds);
- $('resultIcon').textContent=s.accuracy>=96?'🏆':'🏁';$('resultModal').classList.add('show');beep(760,.22);
+ $('resultIcon').textContent=place===1?'🏆':place<=3?'🥈':'🏁';$('resultModal').classList.add('show');beep(760,.22);
 }
 function reset(newPassage=false){
- clearInterval(timer);timer=null;started=false;finished=false;startAt=0;mistakes=0;keystrokes=0;input.disabled=false;input.value='';
+ resetBots();clearInterval(timer);timer=null;started=false;finished=false;startAt=0;mistakes=0;keystrokes=0;input.disabled=false;input.value='';
  if(newPassage)pickText();else renderQuote('');
  $('status').textContent='READY';$('promptHint').textContent='Start typing to begin · Backspace allowed';$('helper').textContent='Correct keystrokes move your car. Accuracy matters more than rushing.';
  $('resultModal').classList.remove('show');updateStats();input.focus();
@@ -161,7 +214,7 @@ $('closeResult').addEventListener('click',()=>$('resultModal').classList.remove(
 $('raceAgain').addEventListener('click',()=>{raceCount++;$('raceNo').textContent='#'+String(raceCount).padStart(3,'0');reset(true);});
 $('resultModal').addEventListener('click',e=>{if(e.target===$('resultModal'))$('resultModal').classList.remove('show');});
 let toastTimer;function showToast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1600);}
-pickText();updateStats();
+resetBots();pickText();updateStats();
 })();
 </script>
 </body>
