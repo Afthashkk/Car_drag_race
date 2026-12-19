@@ -51,7 +51,7 @@ async function connect(room,isHost){
  setStatus('Connecting to room '+room+'…');
  const ch=c.channel('velocity-room-'+room,{config:{presence:{key:id()},broadcast:{self:false}}});
  state.channel=ch;
- ch.on('presence',{event:'sync'},()=>{render();if(window.VelocityGame)window.VelocityGame.resetRace();});
+ ch.on('presence',{event:'sync'},()=>{render();if(!state.started&&window.VelocityGame)window.VelocityGame.resetRace();});
  ch.on('broadcast',{event:'progress'},({payload})=>{if(payload?.id!==id()){state.progress[payload.id]=payload;render();}});
  ch.on('broadcast',{event:'race_start'},({payload})=>{
   state.started=true;
