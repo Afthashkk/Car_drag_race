@@ -25,8 +25,26 @@ function presencePlayers(){
 function humanCount(){return Math.max(1,presencePlayers().length||1);}
 function botCount(){return state.room?Math.max(0,5-humanCount()):4;}
 window.VelocityMultiplayer={botCount,active:()=>!!state.channel,rankForPlayer(progress,aheadBots=0){const aheadHumans=Object.values(state.progress).filter(p=>p.id!==id()&&(p.progress||0)>progress).length;return 1+aheadHumans+aheadBots;}};
+function renderTrack(players){
+ const track=document.querySelector('.track');
+ if(!track)return;
+ let layer=document.getElementById('mpRemoteCars');
+ if(!layer){layer=document.createElement('div');layer.id='mpRemoteCars';layer.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:3';track.appendChild(layer);}
+ const others=players.filter(p=>p.id!==id());
+ layer.innerHTML=others.map((p,i)=>{
+  const v=state.progress[p.id]||{};
+  const progress=Math.max(0,Math.min(100,Number(v.progress)||0));
+  return '<div class="mp-remote-car" data-player="'+escapeHtml(p.id)+'" style="top:'+(30+i*11)+'%;left:'+(7+progress*.73)+'%"><span class="mp-remote-label">👤 '+escapeHtml(p.name||'Racer')+'</span><div class="car"><div class="car-body"></div><div class="wheel one"></div><div class="wheel two"></div></div></div>';
+ }).join('');
+ const bots=Math.max(0,5-players.length);
+ for(let i=0;i<5;i++){
+  const el=document.getElementById('bot'+i);
+  if(el){el.style.top=(30+(others.length+i)*11)+'%';el.style.display=i<bots?'block':'none';}
+ }
+}
 function render(){
  const players=presencePlayers();
+ renderTrack(players);
  const bots=Math.max(0,5-players.length);
  $('mpRoster').innerHTML=players.map((p,i)=>'<span class="mp-player">👤 '+escapeHtml(p.name||'Racer')+(p.id===id()?' (YOU)':'')+'</span>').join('')+
   Array.from({length:bots},(_,i)=>'<span class="mp-player bot">🤖 AI BOT '+(i+1)+'</span>').join('');
