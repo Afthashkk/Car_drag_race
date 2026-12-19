@@ -156,6 +156,7 @@ function resetBots(){
  lastBotTick=0;playerPlace=6;
 }
 function updateBots(now){
+ if(window.VelocityMultiplayer?.active?.()&&!window.VelocityMultiplayer.isBotAuthority()){window.VelocityMultiplayer.applyBotsToTrack();return;}
  if(!started||finished)return;
  if(!lastBotTick)lastBotTick=now;
  const dt=Math.min(.35,(now-lastBotTick)/1000);lastBotTick=now;
@@ -204,7 +205,7 @@ function updateStats(){
  $('progress').style.width=s.progress+'%';
  const left=7+(s.progress/100)*70;$('playerCar').style.left=left+'%';
  $('playerCar').classList.toggle('moving',started&&!finished);
- window.dispatchEvent(new CustomEvent('velocity:progress',{detail:{progress:s.progress,wpm:s.wpm,accuracy:s.accuracy}}));
+ window.dispatchEvent(new CustomEvent('velocity:progress',{detail:{progress:s.progress,wpm:s.wpm,accuracy:s.accuracy,bots:bots.map(b=>({name:b.name,wpm:b.wpm,progress:b.progress,finished:b.finished}))}}));
 }
 function start(){
  if(finished)return;
@@ -217,7 +218,7 @@ function beep(freq=500,duration=.055){
 function finish(){
  if(finished)return;updateBots(Date.now());finished=true;window.dispatchEvent(new CustomEvent('velocity:finish',{detail:getStats()}));clearInterval(timer);$('status').textContent='FINISHED';input.disabled=true;const s=getStats();const seconds=elapsed();
  bestWpm=Math.max(bestWpm,s.wpm);localStorage.setItem('velocityBest',bestWpm);
- const place=window.VelocityMultiplayer?.active?.()?window.VelocityMultiplayer.rankForPlayer(s.progress,bots.filter(b=>b.progress>s.progress).length):1+bots.filter(b=>b.progress>=100).length;playerPlace=place;
+ const place=window.VelocityMultiplayer?.active?.()?window.VelocityMultiplayer.finishSelf():1+bots.filter(b=>b.progress>=100).length;playerPlace=place;
  $('resultTitle').textContent=place===1?'🏆 You won the race!':place<=3?'🥈 Podium finish!':'🏁 Race complete!';
  $('resultMessage').textContent='You finished '+place+(place===1?'st':place===2?'nd':place===3?'rd':'th')+' out of 5 racers. Personal best: '+bestWpm+' WPM.';
  $('finalWpm').textContent=s.wpm;$('finalAccuracy').textContent=s.accuracy+'%';$('finalTime').textContent=formatTime(seconds);
@@ -253,6 +254,14 @@ window.VelocityGame={
  setPassage(text){target=String(text||'');input.value='';input.disabled=false;renderQuote('');},
  startNow(){start();},
  resetRace(){reset(false);},
+ isFinished(){return finished;},
+ refreshResult(){
+  if(!finished)return;
+  const place=window.VelocityMultiplayer?.rankForPlayer?.()||playerPlace;playerPlace=place;
+  $('resultTitle').textContent=place===1?'🏆 You won the race!':place<=3?'🥈 Podium finish!':'🏁 Race complete!';
+  $('resultMessage').textContent='You finished '+place+(place===1?'st':place===2?'nd':place===3?'rd':'th')+' out of 5 racers. Personal best: '+bestWpm+' WPM.';
+  $('resultIcon').textContent=place===1?'🏆':place<=3?'🥈':'🏁';
+ },
  setRaceNumber(n){$('raceNo').textContent='#'+String(n).padStart(3,'0');}
 };
 })();
