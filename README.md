@@ -21,9 +21,9 @@ Open `index.html` in a modern browser. You can also serve the folder with any st
 ## Deploy with GitHub Pages
 
 1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Select branch **main** and folder **/ (root)**, then save.
-4. Wait for the Pages deployment to finish. The site will be available at:
+2. Under **Build and deployment**, select **GitHub Actions** (as the publishing source).
+3. The included workflow at `.github/workflows/pages.yml` deploys the static site on every push to `main`.
+4. Wait for the GitHub Actions deployment to finish. The site will be available at:
 
    https://afthashkk.github.io/Car_drag_race/
 
