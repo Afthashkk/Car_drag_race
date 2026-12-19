@@ -71,7 +71,7 @@ function renderTrack(){
    const label=document.createElement('span');label.className='mp-remote-label';el.appendChild(label);
    const car=document.createElement('div');car.className='car';car.innerHTML='<div class="car-body"></div><div class="wheel one"></div><div class="wheel two"></div>';el.appendChild(car);layer.appendChild(el);
   }
-  const v=state.progress[p.id]||p;
+  const v={...p,...(state.progress[p.id]||{})};
   const pct=Math.max(0,Math.min(100,Number(v.progress)||0));
   el.style.top=(30+i*11)+'%';el.style.left=(7+pct*.73)+'%';
   el.querySelector('.mp-remote-label').textContent='👤 '+(p.name||'Racer');
@@ -104,6 +104,12 @@ async function broadcast(event,payload){
 async function trackPresence(payload){
  if(!state.channel)return;
  try{await state.channel.track({id:playerId(),name:state.name,progress:payload.progress||0,wpm:payload.wpm||0,accuracy:payload.accuracy||100,finished:!!payload.finished,updatedAt:Date.now()});}catch(e){setStatus('Presence update failed: '+e.message);}
+}
+function refreshPresenceSnapshot(){
+ if(!state.channel)return;
+ const players=presencePlayers();
+ players.forEach(p=>{if(p.id!==playerId())state.progress[p.id]={...(state.progress[p.id]||{}),...p};});
+ renderTrack();renderLeaderboard();
 }
 function updateBotSnapshot(list){
  if(!Array.isArray(list))return;
@@ -158,7 +164,7 @@ async function connect(room,isHost){
  setStatus('Connecting to room '+room+'…');
  const ch=c.channel('velocity-room-'+room,{config:{presence:{key:playerId()},broadcast:{self:false}}});state.channel=ch;
  ch.on('presence',{event:'sync'},()=>{
-  presencePlayers().forEach(p=>{if(p.id!==playerId())state.progress[p.id]={...p};});
+  refreshPresenceSnapshot();
   render();
   if(!state.started)window.VelocityGame?.resetRace();
  });
@@ -204,7 +210,7 @@ window.addEventListener('velocity:progress',e=>{
  state.progress[playerId()]=payload;
  if(state.isHost&&Array.isArray(payload.bots))updateBotSnapshot(payload.bots);
  const now=Date.now();
- if(now-state.lastPresenceAt>450){state.lastPresenceAt=now;trackPresence(payload);}
+ if(now-state.lastPresenceAt>200){state.lastPresenceAt=now;trackPresence(payload);}
  if(now-state.lastProgressAt>180){state.lastProgressAt=now;broadcast('progress',payload);}
  render();
 });
@@ -222,6 +228,8 @@ window.VelocityMultiplayer={
  isRaceStarted:()=>state.started
 };
 addStyles();
+// Presence metadata is the fallback transport for opponent movement if a broadcast is delayed.
+setInterval(()=>{if(state.channel&&state.started)refreshPresenceSnapshot();},200);
 if($('mpName'))$('mpName').value=localStorage.getItem('velocityPlayerName')||'';
 const live=$('mpLive');if(live&&!$('mpLeaderboard')){const board=document.createElement('div');board.id='mpLeaderboard';live.appendChild(board);}
 render();
